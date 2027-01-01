@@ -282,23 +282,23 @@
     `;
 
     const UPDATE_SONG = `
-      mutation UpdateSong($id: Int!, $changes: songs_set_input!) {
-        update_songs_by_pk(
-          pk_columns: { id: $id },
-          _set: $changes
-        ) {
-          id
-        }
-      }
-    `;
+  mutation UpdateSong($id: bigint!, $changes: songs_set_input!) {
+    update_songs_by_pk(
+      pk_columns: { id: $id },
+      _set: $changes
+    ) {
+      id
+    }
+  }
+`;
 
-    const DELETE_SONG = `
-      mutation DeleteSong($id: Int!) {
-        delete_songs_by_pk(id: $id) {
-          id
-        }
-      }
-    `;
+const DELETE_SONG = `
+  mutation DeleteSong($id: bigint!) {
+    delete_songs_by_pk(id: $id) {
+      id
+    }
+  }
+`;
 
     let accessToken = "";
     let editingSongId = null;
