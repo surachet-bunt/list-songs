@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จัดการรายการเพลง</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #20252b;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 36px auto;
+    }
+
+    .narrow { max-width: 480px; }
+
+    h1, h2 { margin-top: 0; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e1e5e9;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+
+    .form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd2d9;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: #155eef;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    button.secondary {
+      background: #e9eef5;
+      color: #20252b;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      grid-column: 1 / -1;
+    }
+
+    .message {
+      padding: 12px 16px;
+      background: #fff8db;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e1e5e9;
+      text-align: left;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 650px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container narrow" id="loginSection">
+    <h1>เข้าสู่ระบบ</h1>
+    <p>ใช้บัญชีผู้ใช้ที่สร้างไว้ใน Nhost</p>
+
+    <form class="card form" id="loginForm">
+      <label>
+        อีเมล
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+
+      <label>
+        รหัสผ่าน
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button id="loginButton" type="submit">เข้าสู่ระบบ</button>
+    </form>
+
+    <p class="message" id="loginMessage" hidden></p>
+  </main>
+
+  <main class="container" id="appSection" hidden>
+    <header class="page-header">
+      <div>
+        <h1>จัดการรายการเพลง</h1>
+        <p>กรอกข้อมูลเพลงเพื่อบันทึกและแสดงรายการ</p>
+      </div>
+      <button class="secondary" id="logoutButton" type="button">ออกจากระบบ</button>
+    </header>
+
+    <section class="card">
+      <h2>กรอกข้อมูลเพลง</h2>
+      <form class="form-grid" id="songForm">
+        <label>
+          ชื่อเพลง *
+          <input name="song_name" required>
+        </label>
+
+        <label>
+          ศิลปิน *
+          <input name="artist" required>
+        </label>
+
+        <label>
+          ค่ายเพลง
+          <input name="label">
+        </label>
+
+        <label>
+          ยอดวิว (ล้าน)
+          <input name="views_millions" type="number" min="0" step="any">
+        </label>
+
+        <label>
+          Release Year
+          <input name="release_year" type="number" step="1">
+        </label>
+
+        <label>
+          Production Year
+          <input name="production_year" type="number" step="1">
+        </label>
+
+        <label>
+          แพลตฟอร์ม
+          <input name="platform">
+        </label>
+
+        <label>
+          วันที่บันทึก
+          <input name="recorded_at" type="date">
+        </label>
+
+        <div class="form-actions">
+          <button id="saveButton" type="submit">บันทึกเพลง</button>
+          <button class="secondary" id="reloadButton" type="button">โหลดรายการใหม่</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="message" id="appMessage" hidden></p>
+
+    <section class="card">
+      <h2>รายการเพลง <span id="songCount">(0)</span></h2>
+      <p id="loadingMessage" hidden>กำลังโหลด...</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ชื่อเพลง</th>
+              <th>ศิลปิน</th>
+              <th>ค่ายเพลง</th>
+              <th>ยอดวิว (ล้าน)</th>
+              <th>Release Year</th>
+              <th>Production Year</th>
+              <th>แพลตฟอร์ม</th>
+              <th>วันที่บันทึก</th>
+            </tr>
+          </thead>
+          <tbody id="songRows"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" hidden>ยังไม่มีข้อมูลเพลง</p>
+    </section>
+  </main>
+
+  <script>
+    /*
+      เปลี่ยน URL สองค่านี้เป็น endpoint ของ Nhost โปรเจกต์คุณ
+      ห้ามใส่ Admin secret หรือรหัสผ่านฐานข้อมูลในไฟล์นี้
+    */
+    const AUTH_SIGNIN_URL = "https://frfncznomxtlgurqghiw.auth.ap-southeast-1.nhost.run/v1/signin/email-password";
+    const GRAPHQL_URL = "https://frfncznomxtlgurqghiw.graphql.ap-southeast-1.nhost.run/v1/graphql";
+
+    const GET_SONGS = `
+      query GetSongs {
+        songs(order_by: { id: asc }) {
+          id
+          song_name
+          artist
+          label
+          views_millions
+          release_year
+          production_year
+          platform
+          recorded_at
+        }
+      }
+    `;
+
+    const INSERT_SONG = `
+      mutation InsertSong($object: songs_insert_input!) {
+        insert_songs_one(object: $object) {
+          id
+        }
+      }
+    `;
+
+    let accessToken = "";
+
+    const loginSection = document.getElementById("loginSection");
+    const appSection = document.getElementById("appSection");
+    const loginForm = document.getElementById("loginForm");
+    const songForm = document.getElementById("songForm");
+    const loginButton = document.getElementById("loginButton");
+    const saveButton = document.getElementById("saveButton");
+    const loginMessage = document.getElementById("loginMessage");
+    const appMessage = document.getElementById("appMessage");
+    const loadingMessage = document.getElementById("loadingMessage");
+    const emptyMessage = document.getElementById("emptyMessage");
+    const songRows = document.getElementById("songRows");
+    const songCount = document.getElementById("songCount");
+
+    function showMessage(element, text) {
+      element.textContent = text;
+      element.hidden = !text;
+    }
+
+    function errorText(error) {
+      return error && error.message ? error.message : "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง";
+    }
+
+    async function postGraphQL(query, variables = {}) {
+      const response = await fetch(GRAPHQL_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${accessToken}`
+        },
+        body: JSON.stringify({ query, variables })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || `เรียก GraphQL ไม่สำเร็จ (${response.status})`);
+      }
+
+      if (result.errors && result.errors.length) {
+        throw new Error(result.errors.map(item => item.message).join("; "));
+      }
+
+      return result.data;
+    }
+
+    async function loadSongs() {
+      loadingMessage.hidden = false;
+      emptyMessage.hidden = true;
+      songRows.replaceChildren();
+
+      try {
+        const data = await postGraphQL(GET_SONGS);
+        const songs = data.songs || [];
+
+        songCount.textContent = `(${songs.length})`;
+
+        for (const song of songs) {
+          const row = document.createElement("tr");
+          const values = [
+            song.id,
+            song.song_name,
+            song.artist,
+            song.label,
+            song.views_millions,
+            song.release_year,
+            song.production_year,
+            song.platform,
+            song.recorded_at
+          ];
+
+          for (const value of values) {
+            const cell = document.createElement("td");
+            cell.textContent = value === null || value === undefined || value === ""
+              ? "—"
+              : String(value);
+            row.appendChild(cell);
+          }
+
+          songRows.appendChild(row);
+        }
+
+        emptyMessage.hidden = songs.length !== 0;
+      } catch (error) {
+        showMessage(appMessage, `โหลดรายการเพลงไม่สำเร็จ: ${errorText(error)}`);
+      } finally {
+        loadingMessage.hidden = true;
+      }
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showMessage(loginMessage, "");
+      loginButton.disabled = true;
+      loginButton.textContent = "กำลังเข้าสู่ระบบ...";
+
+      try {
+        if (AUTH_SIGNIN_URL.includes("วาง-URL") || GRAPHQL_URL.includes("วาง-URL")) {
+          throw new Error("กรุณาใส่ URL ของ Nhost ใน AUTH_SIGNIN_URL และ GRAPHQL_URL ก่อน");
+        }
+
+        const response = await fetch(AUTH_SIGNIN_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || result.error || "อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+        }
+
+        accessToken =
+          result.session?.accessToken ||
+          result.accessToken ||
+          result.access_token ||
+          "";
+
+        if (!accessToken) {
+          throw new Error("เข้าสู่ระบบได้ แต่ไม่พบ access token ในผลตอบกลับ");
+        }
+
+        document.getElementById("password").value = "";
+        loginSection.hidden = true;
+        appSection.hidden = false;
+        showMessage(appMessage, "");
+        await loadSongs();
+      } catch (error) {
+        showMessage(loginMessage, `เข้าสู่ระบบไม่สำเร็จ: ${errorText(error)}`);
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "เข้าสู่ระบบ";
+      }
+    });
+
+    songForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showMessage(appMessage, "");
+      saveButton.disabled = true;
+      saveButton.textContent = "กำลังบันทึก...";
+
+      const formData = new FormData(songForm);
+      const textOrNull = (name) => {
+        const value = String(formData.get(name) || "").trim();
+        return value || null;
+      };
+      const numberOrNull = (name) => {
+        const value = String(formData.get(name) || "").trim();
+        return value === "" ? null : Number(value);
+      };
+
+      const object = {
+        song_name: String(formData.get("song_name")).trim(),
+        artist: String(formData.get("artist")).trim(),
+        label: textOrNull("label"),
+        views_millions: numberOrNull("views_millions"),
+        release_year: numberOrNull("release_year"),
+        production_year: numberOrNull("production_year"),
+        platform: textOrNull("platform"),
+        recorded_at: textOrNull("recorded_at")
+      };
+
+      try {
+        const data = await postGraphQL(INSERT_SONG, { object });
+
+        if (!data.insert_songs_one) {
+          throw new Error("ไม่ได้รับผลการบันทึกจากฐานข้อมูล");
+        }
+
+        songForm.reset();
+        showMessage(appMessage, "บันทึกเพลงเรียบร้อยแล้ว");
+        await loadSongs();
+      } catch (error) {
+        showMessage(
+          appMessage,
+          `บันทึกไม่สำเร็จ: ${errorText(error)} ตรวจสอบสิทธิ์ Insert และชนิดข้อมูลของคอลัมน์ใน Nhost`
+        );
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "บันทึกเพลง";
+      }
+    });
+
+    document.getElementById("reloadButton").addEventListener("click", loadSongs);
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      accessToken = "";
+      songRows.replaceChildren();
+      songCount.textContent = "(0)";
+      appSection.hidden = true;
+      loginSection.hidden = false;
+      showMessage(appMessage, "");
+    });
+  </script>
+</body>
+</html>
