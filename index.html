@@ -9,7 +9,7 @@
     :root {
       color-scheme: light;
       --bg: #f5f7fc;
-      --surface: #ffffff;
+      --surface: #fff;
       --text: #172033;
       --muted: #6d7890;
       --line: #e7eaf1;
@@ -18,7 +18,6 @@
       --primary-soft: #eeefff;
       --danger: #d92d4b;
       --danger-soft: #fff0f2;
-      --success: #16865b;
       --shadow: 0 14px 36px rgba(27, 39, 78, .07);
       --radius: 18px;
     }
@@ -45,7 +44,6 @@
 
     button:hover:not(:disabled) { transform: translateY(-1px); }
     button:disabled { opacity: .6; cursor: wait; }
-
     [hidden] { display: none !important; }
 
     .container {
@@ -90,8 +88,7 @@
       font-size: 13px;
     }
 
-    .login-card,
-    .card {
+    .login-card, .card {
       background: var(--surface);
       border: 1px solid rgba(226, 230, 239, .9);
       border-radius: var(--radius);
@@ -137,8 +134,7 @@
       box-shadow: 0 0 0 3px rgba(91, 92, 226, .12);
     }
 
-    .login-form,
-    .song-form {
+    .login-form, .song-form {
       display: grid;
       gap: 17px;
     }
@@ -172,7 +168,6 @@
     }
 
     .btn-danger:hover:not(:disabled) { background: #ffe1e6; }
-
     .login-form .btn { width: 100%; margin-top: 3px; }
 
     .page-header {
@@ -235,13 +230,14 @@
 
     .welcome-banner::after {
       position: absolute;
-      right: 7%;
       top: -75px;
+      right: 7%;
       width: 230px;
       height: 230px;
       border: 1px solid rgba(255,255,255,.17);
       border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(255,255,255,.05), 0 0 0 58px rgba(255,255,255,.035);
+      box-shadow: 0 0 0 28px rgba(255,255,255,.05),
+                  0 0 0 58px rgba(255,255,255,.035);
       content: "";
     }
 
@@ -320,7 +316,6 @@
     .section-heading h2 {
       margin: 0;
       font-size: 19px;
-      letter-spacing: -.2px;
     }
 
     .section-heading p {
@@ -394,12 +389,6 @@
       vertical-align: 2px;
     }
 
-    .table-tools {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--line);
@@ -408,7 +397,7 @@
 
     table {
       width: 100%;
-      min-width: 1050px;
+      min-width: 1150px;
       border-collapse: collapse;
       background: #fff;
     }
@@ -475,7 +464,11 @@
     }
 
     @media (max-width: 600px) {
-      .container { width: min(100% - 24px, 1180px); margin: 22px auto; }
+      .container {
+        width: min(100% - 24px, 1180px);
+        margin: 22px auto;
+      }
+
       .login-container { margin: 6vh auto; }
       .login-card, .card { padding: 19px; }
       .page-header { align-items: flex-start; flex-direction: column; }
@@ -484,8 +477,10 @@
       .stats-grid { grid-template-columns: 1fr; }
       .stat-card { min-height: 78px; }
       .form-grid { grid-template-columns: 1fr; }
-      .section-heading { flex-direction: column; }
-      .table-header { align-items: flex-start; flex-direction: column; }
+      .section-heading, .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
   </style>
 </head>
@@ -507,15 +502,19 @@
       <form class="login-form" id="loginForm">
         <label class="field">
           อีเมล
-          <input id="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+          <input id="email" type="email" autocomplete="username"
+                 placeholder="name@example.com" required>
         </label>
 
         <label class="field">
           รหัสผ่าน
-          <input id="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+          <input id="password" type="password" autocomplete="current-password"
+                 placeholder="กรอกรหัสผ่าน" required>
         </label>
 
-        <button class="btn btn-primary" id="loginButton" type="submit">เข้าสู่ระบบ</button>
+        <button class="btn btn-primary" id="loginButton" type="submit">
+          เข้าสู่ระบบ
+        </button>
       </form>
     </section>
 
@@ -592,17 +591,20 @@
 
         <label class="field">
           ยอดวิว (ล้าน)
-          <input name="views_millions" type="number" min="0" step="any" placeholder="เช่น 215">
+          <input name="views_millions" type="number" min="0" step="any"
+                 placeholder="เช่น 215">
         </label>
 
         <label class="field">
           Release Year
-          <input name="release_year" type="number" step="1" placeholder="ปีที่ปล่อยเพลง">
+          <input name="release_year" type="number" step="1"
+                 placeholder="ปีที่ปล่อยเพลง">
         </label>
 
         <label class="field">
           Production Year
-          <input name="production_year" type="number" step="1" placeholder="ปีที่ผลิต">
+          <input name="production_year" type="number" step="1"
+                 placeholder="ปีที่ผลิต">
         </label>
 
         <label class="field">
@@ -616,9 +618,15 @@
         </label>
 
         <div class="form-actions">
-          <button class="btn btn-primary" id="saveButton" type="submit">บันทึกเพลง</button>
-          <button class="btn btn-light" id="cancelEditButton" type="button" hidden>ยกเลิกแก้ไข</button>
-          <button class="btn btn-light" id="reloadButton" type="button">โหลดรายการใหม่</button>
+          <button class="btn btn-primary" id="saveButton" type="submit">
+            บันทึกเพลง
+          </button>
+          <button class="btn btn-light" id="cancelEditButton" type="button" hidden>
+            ยกเลิกแก้ไข
+          </button>
+          <button class="btn btn-light" id="reloadButton" type="button">
+            โหลดรายการใหม่
+          </button>
         </div>
       </form>
     </section>
@@ -628,9 +636,9 @@
     <section class="card">
       <div class="table-header">
         <h2>รายการเพลง <span class="count-badge" id="songCount">0</span></h2>
-        <div class="table-tools">
-          <button class="btn btn-light" id="tableReloadButton" type="button">รีเฟรชรายการ</button>
-        </div>
+        <button class="btn btn-light" id="tableReloadButton" type="button">
+          รีเฟรชรายการ
+        </button>
       </div>
 
       <p class="loading" id="loadingMessage" hidden>กำลังโหลดรายการเพลง...</p>
@@ -646,6 +654,7 @@
               <th>ยอดวิว (ล้าน)</th>
               <th>Release Year</th>
               <th>Production Year</th>
+              <th>อายุเพลง</th>
               <th>แพลตฟอร์ม</th>
               <th>วันที่บันทึก</th>
               <th>จัดการ</th>
@@ -655,7 +664,9 @@
         </table>
       </div>
 
-      <p class="empty-state" id="emptyMessage" hidden>ยังไม่มีข้อมูลเพลง ลองเพิ่มเพลงแรกของคุณได้เลย</p>
+      <p class="empty-state" id="emptyMessage" hidden>
+        ยังไม่มีข้อมูลเพลง ลองเพิ่มเพลงแรกของคุณได้เลย
+      </p>
     </section>
 
     <p class="footer-note">Music Manager · ระบบจัดการรายการเพลง</p>
@@ -663,8 +674,8 @@
 
   <script>
     /*
-      ใช้ Nhost URL ของโปรเจกต์คุณ
-      ห้ามใส่ Admin secret หรือรหัสผ่านฐานข้อมูลไว้ในไฟล์หน้าเว็บ
+      ใช้ URL ของ Nhost โปรเจกต์คุณ
+      ห้ามใส่ Admin Secret หรือรหัสผ่านฐานข้อมูลไว้ในไฟล์หน้าเว็บ
     */
     const AUTH_SIGNIN_URL =
       "https://frfncznomxtlgurqghiw.auth.ap-southeast-1.nhost.run/v1/signin/email-password";
@@ -741,15 +752,11 @@
       element.hidden = !text;
       element.classList.remove("error", "success");
 
-      if (type) {
-        element.classList.add(type);
-      }
+      if (type) element.classList.add(type);
     }
 
     function errorText(error) {
-      return error && error.message
-        ? error.message
-        : "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง";
+      return error?.message || "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง";
     }
 
     async function postGraphQL(query, variables = {}) {
@@ -770,13 +777,36 @@
         );
       }
 
-      if (result.errors && result.errors.length) {
-        throw new Error(
-          result.errors.map(item => item.message).join("; ")
-        );
+      if (result.errors?.length) {
+        throw new Error(result.errors.map(item => item.message).join("; "));
       }
 
       return result.data;
+    }
+
+    // คำนวณอายุเพลงจาก Release Year รองรับทั้ง พ.ศ. และ ค.ศ.
+    function getSongAge(releaseYear) {
+      if (
+        releaseYear === null ||
+        releaseYear === undefined ||
+        releaseYear === ""
+      ) {
+        return "—";
+      }
+
+      const year = Number(releaseYear);
+      if (!Number.isFinite(year)) return "—";
+
+      const currentYear = new Date().getFullYear();
+      const isBuddhistEra = year >= 2400;
+      const currentYearInSameEra = isBuddhistEra
+        ? currentYear + 543
+        : currentYear;
+
+      const age = currentYearInSameEra - year;
+
+      if (age < 0) return "ยังไม่ถึงปีที่ปล่อย";
+      return `${age} ปี`;
     }
 
     function updateStats(songs) {
@@ -817,8 +847,6 @@
         for (const song of songs) {
           songsById.set(String(song.id), song);
 
-          const row = document.createElement("tr");
-
           const values = [
             song.id,
             song.song_name,
@@ -827,13 +855,17 @@
             song.views_millions,
             song.release_year,
             song.production_year,
+            getSongAge(song.release_year),
             song.platform,
             song.recorded_at
           ];
 
+          const row = document.createElement("tr");
+
           values.forEach((value, index) => {
             const cell = document.createElement("td");
-            const isEmpty = value === null || value === undefined || value === "";
+            const isEmpty =
+              value === null || value === undefined || value === "";
 
             cell.textContent = isEmpty ? "—" : String(value);
 
@@ -909,7 +941,7 @@
       if (button.dataset.action === "edit") {
         editingSongId = song.id;
 
-        const fields = [
+        [
           "song_name",
           "artist",
           "label",
@@ -918,9 +950,7 @@
           "production_year",
           "platform",
           "recorded_at"
-        ];
-
-        fields.forEach(field => setFormValue(field, song[field]));
+        ].forEach(field => setFormValue(field, song[field]));
 
         saveButton.textContent = "บันทึกการแก้ไข";
         cancelEditButton.hidden = false;
@@ -942,9 +972,7 @@
         button.disabled = true;
 
         try {
-          const data = await postGraphQL(DELETE_SONG, {
-            id: song.id
-          });
+          const data = await postGraphQL(DELETE_SONG, { id: song.id });
 
           if (!data.delete_songs_by_pk) {
             throw new Error("ไม่พบเพลงที่ต้องการลบ");
@@ -1025,9 +1053,10 @@
       showMessage(appMessage, "");
 
       saveButton.disabled = true;
-      saveButton.textContent = editingSongId !== null
-        ? "กำลังบันทึกการแก้ไข..."
-        : "กำลังบันทึก...";
+      saveButton.textContent =
+        editingSongId !== null
+          ? "กำลังบันทึกการแก้ไข..."
+          : "กำลังบันทึก...";
 
       const formData = new FormData(songForm);
 
@@ -1087,9 +1116,8 @@
         );
       } finally {
         saveButton.disabled = false;
-        saveButton.textContent = editingSongId !== null
-          ? "บันทึกการแก้ไข"
-          : "บันทึกเพลง";
+        saveButton.textContent =
+          editingSongId !== null ? "บันทึกการแก้ไข" : "บันทึกเพลง";
       }
     });
 
