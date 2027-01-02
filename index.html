@@ -7,7 +7,6 @@
 
   <style>
     :root {
-      color-scheme: light;
       --bg: #f5f7fc;
       --surface: #fff;
       --text: #172033;
@@ -35,13 +34,7 @@
     }
 
     button, input { font: inherit; }
-
-    button {
-      border: 0;
-      cursor: pointer;
-      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-    }
-
+    button { border: 0; cursor: pointer; transition: .15s ease; }
     button:hover:not(:disabled) { transform: translateY(-1px); }
     button:disabled { opacity: .6; cursor: wait; }
     [hidden] { display: none !important; }
@@ -76,17 +69,8 @@
       box-shadow: 0 9px 18px rgba(91, 92, 226, .25);
     }
 
-    .brand-name {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .brand-caption {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .brand-name { margin: 0; font-size: 18px; font-weight: 800; }
+    .brand-caption { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
     .login-card, .card {
       background: var(--surface);
@@ -96,18 +80,8 @@
     }
 
     .login-card { padding: 30px; }
-
-    .login-card h1 {
-      margin: 0 0 8px;
-      font-size: 25px;
-      letter-spacing: -.5px;
-    }
-
-    .login-intro {
-      margin: 0 0 24px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .login-card h1 { margin: 0 0 8px; font-size: 25px; }
+    .login-intro { margin: 0 0 24px; color: var(--muted); line-height: 1.6; }
 
     .field {
       display: grid;
@@ -126,7 +100,6 @@
       outline: none;
       background: #fff;
       color: var(--text);
-      transition: border-color .15s ease, box-shadow .15s ease;
     }
 
     .field input:focus {
@@ -134,10 +107,7 @@
       box-shadow: 0 0 0 3px rgba(91, 92, 226, .12);
     }
 
-    .login-form, .form-grid {
-      display: grid;
-      gap: 17px;
-    }
+    .login-form, .form-grid { display: grid; gap: 17px; }
 
     .btn {
       min-height: 42px;
@@ -154,25 +124,11 @@
     }
 
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-
-    .btn-light {
-      background: #f0f2f8;
-      color: #37415a;
-    }
-
+    .btn-light { background: #f0f2f8; color: #37415a; }
     .btn-light:hover:not(:disabled) { background: #e7eaf3; }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-danger:hover:not(:disabled) { background: #ffe1e6; }
-
-    .login-form .btn {
-      width: 100%;
-      margin-top: 3px;
-    }
+    .login-form .btn { width: 100%; margin-top: 3px; }
 
     .page-header {
       display: flex;
@@ -182,23 +138,9 @@
       margin-bottom: 24px;
     }
 
-    .page-title {
-      margin: 0;
-      font-size: clamp(25px, 4vw, 34px);
-      letter-spacing: -.8px;
-    }
-
-    .page-subtitle {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .page-title { margin: 0; font-size: clamp(25px, 4vw, 34px); }
+    .page-subtitle { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
 
     .user-pill {
       display: flex;
@@ -232,33 +174,8 @@
       box-shadow: 0 15px 30px rgba(79, 81, 204, .2);
     }
 
-    .welcome-banner::after {
-      position: absolute;
-      top: -75px;
-      right: 7%;
-      width: 230px;
-      height: 230px;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(255,255,255,.05),
-                  0 0 0 58px rgba(255,255,255,.035);
-      content: "";
-    }
-
-    .welcome-banner h2 {
-      position: relative;
-      z-index: 1;
-      margin: 0 0 6px;
-      font-size: 22px;
-    }
-
-    .welcome-banner p {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      color: rgba(255,255,255,.82);
-      font-size: 14px;
-    }
+    .welcome-banner h2 { position: relative; z-index: 1; margin: 0 0 6px; font-size: 22px; }
+    .welcome-banner p { position: relative; z-index: 1; margin: 0; color: rgba(255,255,255,.82); font-size: 14px; }
 
     .stats-grid {
       display: grid;
@@ -292,25 +209,10 @@
       font-weight: 800;
     }
 
-    .stat-label {
-      margin: 0 0 4px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .stat-label { margin: 0 0 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .stat-value { margin: 0; font-size: 22px; font-weight: 800; }
 
-    .stat-value {
-      margin: 0;
-      color: var(--text);
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -.3px;
-    }
-
-    .card {
-      padding: 24px;
-      margin-bottom: 20px;
-    }
+    .card { padding: 24px; margin-bottom: 20px; }
 
     .section-heading {
       display: flex;
@@ -320,16 +222,8 @@
       margin-bottom: 20px;
     }
 
-    .section-heading h2 {
-      margin: 0;
-      font-size: 19px;
-    }
-
-    .section-heading p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .section-heading h2 { margin: 0; font-size: 19px; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
 
     .form-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -341,7 +235,6 @@
       grid-column: 1 / -1;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 2px;
     }
 
     .message {
@@ -355,17 +248,8 @@
       overflow-wrap: anywhere;
     }
 
-    .message.error {
-      border-color: #f4c8cf;
-      background: #fff1f3;
-      color: #a5243d;
-    }
-
-    .message.success {
-      border-color: #bfe8d6;
-      background: #effaf5;
-      color: #126844;
-    }
+    .message.error { border-color: #f4c8cf; background: #fff1f3; color: #a5243d; }
+    .message.success { border-color: #bfe8d6; background: #effaf5; color: #126844; }
 
     .table-header {
       display: flex;
@@ -375,10 +259,7 @@
       margin-bottom: 14px;
     }
 
-    .table-header h2 {
-      margin: 0;
-      font-size: 19px;
-    }
+    .table-header h2 { margin: 0; font-size: 19px; }
 
     .count-badge {
       display: inline-flex;
@@ -392,14 +273,9 @@
       background: var(--primary-soft);
       color: var(--primary-dark);
       font-size: 13px;
-      vertical-align: 2px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
 
     table {
       width: 100%;
@@ -417,51 +293,15 @@
       font-size: 13px;
     }
 
-    th {
-      background: #f8f9fc;
-      color: #5e6980;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
+    th { background: #f8f9fc; color: #5e6980; font-size: 12px; font-weight: 800; }
     tbody tr:last-child td { border-bottom: 0; }
     tbody tr:hover { background: #fafaff; }
-
-    .song-title {
-      color: #252d43;
-      font-weight: 750;
-    }
-
-    .table-actions {
-      display: flex;
-      gap: 7px;
-    }
-
-    .table-actions .btn {
-      min-height: 34px;
-      padding: 7px 11px;
-      font-size: 12px;
-    }
-
-    .empty-state {
-      padding: 34px 16px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .loading {
-      padding: 16px 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .footer-note {
-      padding: 4px 0 20px;
-      color: #8a93a6;
-      text-align: center;
-      font-size: 12px;
-    }
+    .song-title { color: #252d43; font-weight: 750; }
+    .table-actions { display: flex; gap: 7px; }
+    .table-actions .btn { min-height: 34px; padding: 7px 11px; font-size: 12px; }
+    .empty-state { padding: 34px 16px; color: var(--muted); text-align: center; font-size: 14px; }
+    .loading { padding: 16px 0; color: var(--muted); font-size: 14px; }
+    .footer-note { padding: 4px 0 20px; color: #8a93a6; text-align: center; font-size: 12px; }
 
     @media (max-width: 850px) {
       .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -470,11 +310,7 @@
     }
 
     @media (max-width: 600px) {
-      .container {
-        width: min(100% - 24px, 1180px);
-        margin: 22px auto;
-      }
-
+      .container { width: min(100% - 24px, 1180px); margin: 22px auto; }
       .login-container { margin: 6vh auto; }
       .login-card, .card { padding: 19px; }
       .page-header { align-items: flex-start; flex-direction: column; }
@@ -483,10 +319,7 @@
       .stats-grid { grid-template-columns: 1fr; }
       .stat-card { min-height: 78px; }
       .form-grid { grid-template-columns: 1fr; }
-      .section-heading, .table-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+      .section-heading, .table-header { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
@@ -508,29 +341,15 @@
       <form class="login-form" id="loginForm">
         <label class="field">
           อีเมล
-          <input
-            id="email"
-            type="email"
-            autocomplete="username"
-            placeholder="name@example.com"
-            required
-          >
+          <input id="email" type="email" autocomplete="username" placeholder="name@example.com" required>
         </label>
 
         <label class="field">
           รหัสผ่าน
-          <input
-            id="password"
-            type="password"
-            autocomplete="current-password"
-            placeholder="กรอกรหัสผ่าน"
-            required
-          >
+          <input id="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
         </label>
 
-        <button class="btn btn-primary" id="loginButton" type="submit">
-          เข้าสู่ระบบ
-        </button>
+        <button class="btn btn-primary" id="loginButton" type="submit">เข้าสู่ระบบ</button>
       </form>
     </section>
 
@@ -546,9 +365,7 @@
 
       <div class="header-actions">
         <span class="user-pill"><span class="user-dot"></span>เข้าสู่ระบบแล้ว</span>
-        <button class="btn btn-light" id="logoutButton" type="button">
-          ออกจากระบบ
-        </button>
+        <button class="btn btn-light" id="logoutButton" type="button">ออกจากระบบ</button>
       </div>
     </header>
 
@@ -609,13 +426,7 @@
 
         <label class="field">
           ยอดวิว (ล้าน)
-          <input
-            name="views_millions"
-            type="number"
-            min="0"
-            step="any"
-            placeholder="เช่น 215"
-          >
+          <input name="views_millions" type="number" min="0" step="any" placeholder="เช่น 215">
         </label>
 
         <label class="field">
@@ -629,15 +440,9 @@
         </label>
 
         <div class="form-actions">
-          <button class="btn btn-primary" id="saveButton" type="submit">
-            บันทึกเพลง
-          </button>
-          <button class="btn btn-light" id="cancelEditButton" type="button" hidden>
-            ยกเลิกแก้ไข
-          </button>
-          <button class="btn btn-light" id="reloadButton" type="button">
-            โหลดรายการใหม่
-          </button>
+          <button class="btn btn-primary" id="saveButton" type="submit">บันทึกเพลง</button>
+          <button class="btn btn-light" id="cancelEditButton" type="button" hidden>ยกเลิกแก้ไข</button>
+          <button class="btn btn-light" id="reloadButton" type="button">โหลดรายการใหม่</button>
         </div>
       </form>
     </section>
@@ -647,9 +452,7 @@
     <section class="card">
       <div class="table-header">
         <h2>รายการเพลง <span class="count-badge" id="songCount">0</span></h2>
-        <button class="btn btn-light" id="tableReloadButton" type="button">
-          รีเฟรชรายการ
-        </button>
+        <button class="btn btn-light" id="tableReloadButton" type="button">รีเฟรชรายการ</button>
       </div>
 
       <p class="loading" id="loadingMessage" hidden>กำลังโหลดรายการเพลง...</p>
@@ -658,7 +461,7 @@
         <table>
           <thead>
             <tr>
-              <th>ID</th>
+              <th>ลำดับ</th>
               <th>ชื่อเพลง</th>
               <th>ศิลปิน</th>
               <th>ค่ายเพลง</th>
@@ -683,10 +486,7 @@
   </main>
 
   <script>
-    /*
-      ใช้ URL ของ Nhost โปรเจกต์คุณ
-      ห้ามใส่ Admin Secret หรือรหัสผ่านฐานข้อมูลไว้ในไฟล์หน้าเว็บ
-    */
+    // ตรวจให้แน่ใจว่า URL เหล่านี้ตรงกับโปรเจกต์ Nhost ของคุณ
     const AUTH_SIGNIN_URL =
       "https://frfncznomxtlgurqghiw.auth.ap-southeast-1.nhost.run/v1/signin/email-password";
 
@@ -759,7 +559,6 @@
       element.textContent = text;
       element.hidden = !text;
       element.classList.remove("error", "success");
-
       if (type) element.classList.add(type);
     }
 
@@ -792,13 +591,9 @@
       return result.data;
     }
 
-    // คำนวณอายุเพลงจาก Release Year รองรับทั้ง พ.ศ. และ ค.ศ.
+    // คำนวณอายุเพลง โดยรองรับปี พ.ศ. และ ค.ศ.
     function getSongAge(releaseYear) {
-      if (
-        releaseYear === null ||
-        releaseYear === undefined ||
-        releaseYear === ""
-      ) {
+      if (releaseYear === null || releaseYear === undefined || releaseYear === "") {
         return "—";
       }
 
@@ -806,18 +601,14 @@
       if (!Number.isFinite(year)) return "—";
 
       const currentYear = new Date().getFullYear();
-      const isBuddhistEra = year >= 2400;
-      const currentYearInSameEra = isBuddhistEra
-        ? currentYear + 543
-        : currentYear;
-
-      const age = currentYearInSameEra - year;
+      const yearInSameEra = year >= 2400 ? currentYear + 543 : currentYear;
+      const age = yearInSameEra - year;
 
       if (age < 0) return "ยังไม่ถึงปีที่ปล่อย";
       return `${age} ปี`;
     }
 
-    // จัดประเภทจากยอดวิวและอายุเพลง
+    // แบ่งประเภทจากยอดวิวและอายุเพลง
     function getSongCategory(song) {
       if (
         song.views_millions === null ||
@@ -837,7 +628,6 @@
         return "—";
       }
 
-      // รองรับปี พ.ศ. และ ค.ศ.
       const yearAD = releaseYear >= 2400
         ? releaseYear - 543
         : releaseYear;
@@ -890,11 +680,15 @@
         songCount.textContent = songs.length.toLocaleString("th-TH");
         updateStats(songs);
 
+        let rowNumber = 1;
+
         for (const song of songs) {
+          // เก็บ ID จริงไว้สำหรับการแก้ไขและลบ
           songsById.set(String(song.id), song);
 
+          // แสดงเลขลำดับแทน ID ในตาราง
           const values = [
-            song.id,
+            rowNumber++,
             song.song_name,
             song.artist,
             song.label,
@@ -909,14 +703,10 @@
 
           values.forEach((value, index) => {
             const cell = document.createElement("td");
-            const isEmpty =
-              value === null || value === undefined || value === "";
+            const isEmpty = value === null || value === undefined || value === "";
 
             cell.textContent = isEmpty ? "—" : String(value);
-
-            if (index === 1 && !isEmpty) {
-              cell.className = "song-title";
-            }
+            if (index === 1 && !isEmpty) cell.className = "song-title";
 
             row.appendChild(cell);
           });
