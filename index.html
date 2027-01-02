@@ -687,17 +687,17 @@
           songsById.set(String(song.id), song);
 
           // แสดงเลขลำดับแทน ID ในตาราง
-          const values = [
-            rowNumber++,
-            song.song_name,
-            song.artist,
-            song.label,
-            song.views_millions,
-            song.release_year,
-            getSongAge(song.release_year),
-            getSongCategory(song),
-            song.platform
-          ];
+  const values = [
+  rowNumber++,
+  song.song_name,
+  song.artist,
+  song.label,
+  song.views_millions,
+  song.release_year,
+  getSongAge(song.release_year),
+  getSongCategory(song),
+  song.platform
+];
 
           const row = document.createElement("tr");
 
