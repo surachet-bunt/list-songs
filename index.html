@@ -403,7 +403,7 @@
 
     table {
       width: 100%;
-      min-width: 950px;
+      min-width: 1080px;
       border-collapse: collapse;
       background: #fff;
     }
@@ -665,6 +665,7 @@
               <th>ยอดวิว (ล้าน)</th>
               <th>Release Year</th>
               <th>อายุเพลง</th>
+              <th>ประเภท</th>
               <th>แพลตฟอร์ม</th>
               <th>จัดการ</th>
             </tr>
@@ -816,6 +817,44 @@
       return `${age} ปี`;
     }
 
+    // จัดประเภทจากยอดวิวและอายุเพลง
+    function getSongCategory(song) {
+      if (
+        song.views_millions === null ||
+        song.views_millions === undefined ||
+        song.views_millions === "" ||
+        song.release_year === null ||
+        song.release_year === undefined ||
+        song.release_year === ""
+      ) {
+        return "—";
+      }
+
+      const views = Number(song.views_millions);
+      const releaseYear = Number(song.release_year);
+
+      if (!Number.isFinite(views) || !Number.isFinite(releaseYear)) {
+        return "—";
+      }
+
+      // รองรับปี พ.ศ. และ ค.ศ.
+      const yearAD = releaseYear >= 2400
+        ? releaseYear - 543
+        : releaseYear;
+
+      const age = new Date().getFullYear() - yearAD;
+
+      if (age < 0) return "ยังไม่ถึงปีที่ปล่อย";
+      if (views < 100) return "ต่ำกว่า 100 ล้านวิว";
+
+      if (age <= 5) return "100 ล้านวิวขึ้นไป (0-5 ปีที่แล้ว)";
+      if (age <= 10) return "100 ล้านวิวขึ้นไป (6-10 ปีที่แล้ว)";
+      if (age <= 15) return "100 ล้านวิวขึ้นไป (11-15 ปีที่แล้ว)";
+      if (age <= 20) return "100 ล้านวิวขึ้นไป (16-20 ปีที่แล้ว)";
+
+      return "100 ล้านวิวขึ้นไป (นอกช่วงอายุ 0-20 ปี)";
+    }
+
     function updateStats(songs) {
       const totalViews = songs.reduce(
         (sum, song) => sum + (Number(song.views_millions) || 0),
@@ -862,6 +901,7 @@
             song.views_millions,
             song.release_year,
             getSongAge(song.release_year),
+            getSongCategory(song),
             song.platform
           ];
 
