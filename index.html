@@ -134,7 +134,7 @@
       box-shadow: 0 0 0 3px rgba(91, 92, 226, .12);
     }
 
-    .login-form, .song-form {
+    .login-form, .form-grid {
       display: grid;
       gap: 17px;
     }
@@ -168,7 +168,11 @@
     }
 
     .btn-danger:hover:not(:disabled) { background: #ffe1e6; }
-    .login-form .btn { width: 100%; margin-top: 3px; }
+
+    .login-form .btn {
+      width: 100%;
+      margin-top: 3px;
+    }
 
     .page-header {
       display: flex;
@@ -303,7 +307,10 @@
       letter-spacing: -.3px;
     }
 
-    .card { padding: 24px; margin-bottom: 20px; }
+    .card {
+      padding: 24px;
+      margin-bottom: 20px;
+    }
 
     .section-heading {
       display: flex;
@@ -325,7 +332,6 @@
     }
 
     .form-grid {
-      display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
@@ -397,7 +403,7 @@
 
     table {
       width: 100%;
-      min-width: 1150px;
+      min-width: 950px;
       border-collapse: collapse;
       background: #fff;
     }
@@ -502,14 +508,24 @@
       <form class="login-form" id="loginForm">
         <label class="field">
           อีเมล
-          <input id="email" type="email" autocomplete="username"
-                 placeholder="name@example.com" required>
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            placeholder="name@example.com"
+            required
+          >
         </label>
 
         <label class="field">
           รหัสผ่าน
-          <input id="password" type="password" autocomplete="current-password"
-                 placeholder="กรอกรหัสผ่าน" required>
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="กรอกรหัสผ่าน"
+            required
+          >
         </label>
 
         <button class="btn btn-primary" id="loginButton" type="submit">
@@ -530,7 +546,9 @@
 
       <div class="header-actions">
         <span class="user-pill"><span class="user-dot"></span>เข้าสู่ระบบแล้ว</span>
-        <button class="btn btn-light" id="logoutButton" type="button">ออกจากระบบ</button>
+        <button class="btn btn-light" id="logoutButton" type="button">
+          ออกจากระบบ
+        </button>
       </div>
     </header>
 
@@ -591,30 +609,23 @@
 
         <label class="field">
           ยอดวิว (ล้าน)
-          <input name="views_millions" type="number" min="0" step="any"
-                 placeholder="เช่น 215">
+          <input
+            name="views_millions"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="เช่น 215"
+          >
         </label>
 
         <label class="field">
           Release Year
-          <input name="release_year" type="number" step="1"
-                 placeholder="ปีที่ปล่อยเพลง">
-        </label>
-
-        <label class="field">
-          Production Year
-          <input name="production_year" type="number" step="1"
-                 placeholder="ปีที่ผลิต">
+          <input name="release_year" type="number" step="1" placeholder="ปีที่ปล่อยเพลง">
         </label>
 
         <label class="field">
           แพลตฟอร์ม
           <input name="platform" placeholder="เช่น Spotify">
-        </label>
-
-        <label class="field">
-          วันที่บันทึก
-          <input name="recorded_at" type="date">
         </label>
 
         <div class="form-actions">
@@ -653,10 +664,8 @@
               <th>ค่ายเพลง</th>
               <th>ยอดวิว (ล้าน)</th>
               <th>Release Year</th>
-              <th>Production Year</th>
               <th>อายุเพลง</th>
               <th>แพลตฟอร์ม</th>
-              <th>วันที่บันทึก</th>
               <th>จัดการ</th>
             </tr>
           </thead>
@@ -692,9 +701,7 @@
           label
           views_millions
           release_year
-          production_year
           platform
-          recorded_at
         }
       }
     `;
@@ -854,10 +861,8 @@
             song.label,
             song.views_millions,
             song.release_year,
-            song.production_year,
             getSongAge(song.release_year),
-            song.platform,
-            song.recorded_at
+            song.platform
           ];
 
           const row = document.createElement("tr");
@@ -947,9 +952,7 @@
           "label",
           "views_millions",
           "release_year",
-          "production_year",
-          "platform",
-          "recorded_at"
+          "platform"
         ].forEach(field => setFormValue(field, song[field]));
 
         saveButton.textContent = "บันทึกการแก้ไข";
@@ -1076,9 +1079,7 @@
         label: textOrNull("label"),
         views_millions: numberOrNull("views_millions"),
         release_year: numberOrNull("release_year"),
-        production_year: numberOrNull("production_year"),
-        platform: textOrNull("platform"),
-        recorded_at: textOrNull("recorded_at")
+        platform: textOrNull("platform")
       };
 
       try {
